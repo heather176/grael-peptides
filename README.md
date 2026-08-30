@@ -1,10 +1,17 @@
 # Grael Peptides
 
-Research peptide storefront — launch pre-sale, Traceabl batch COAs, Stripe checkout.
+The public site is **parked**. graelpeptides.com serves an unavailable page only — no catalog, cart, or checkout.
+
+Storefront code is still in this repo. To restore the shop:
+
+1. Set `SITE_PARKED` to `false` in `src/lib/site-parked.ts`
+2. Remove the catch-all rewrite in `vercel.json` (or delete that file)
+3. Restore `production-site/index.html` from `production-site/index.storefront.html`
+4. Restore `public/robots.txt` if you want the shop indexed again
 
 **Version:** v1.2.0  
 **Primary domain:** [graelpeptides.com](https://graelpeptides.com) (point DNS → Vercel)  
-**Live shop (Vercel):** [grael-peptides-traceabl-lab-portal.vercel.app](https://grael-peptides-traceabl-lab-portal.vercel.app)  
+**Production alias:** [grael-peptides-traceabl-lab-portal.vercel.app](https://grael-peptides-traceabl-lab-portal.vercel.app)  
 **Repo:** [heather176/grael-peptides](https://github.com/heather176/grael-peptides)
 
 ## Stack

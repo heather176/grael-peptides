@@ -1,0 +1,15 @@
+{
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }]
+    }
+  ],
+  "redirects": [
+    { "source": "/products/:path*", "destination": "/", "permanent": false },
+    { "source": "/labels/:path*", "destination": "/", "permanent": false }
+  ],
+  "rewrites": [
+    { "source": "/:path*", "destination": "/parked.html" }
+  ]
+}

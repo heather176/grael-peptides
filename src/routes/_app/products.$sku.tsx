@@ -1,4 +1,4 @@
-import { createFileRoute, Link, notFound, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, Link, notFound, redirect, useNavigate } from "@tanstack/react-router";
 import { ArrowLeft, ExternalLink, Package, Plus } from "lucide-react";
 import { toast } from "sonner";
 import { BatchCoaPanel } from "@/components/batch-coa";
@@ -19,11 +19,15 @@ import {
   siblingPacks,
   vialPack,
 } from "@/lib/products";
+import { SITE_PARKED } from "@/lib/site-parked";
 import { requireBatch } from "@/lib/traceabl-batches";
 import { canBuyNow, stockForProduct } from "@/lib/inventory";
 import { formatUsd } from "@/lib/utils";
 
 export const Route = createFileRoute("/_app/products/$sku")({
+  beforeLoad: () => {
+    if (SITE_PARKED) throw redirect({ to: "/" });
+  },
   loader: ({ params }) => {
     const { sku } = params;
     const product =
