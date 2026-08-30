@@ -96,7 +96,7 @@ function RootDocument({ children }: { children: React.ReactNode }) {
         <HeadContent />
       </head>
       <body className="min-h-dvh bg-[var(--color-bg)] text-[var(--color-fg)] antialiased">
-        {SITE_PARKED ? <ParkedPage /> : children}
+        {children}
         <Analytics />
         <SpeedInsights />
         <Scripts />
