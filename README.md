@@ -1,5 +1,7 @@
 # Grael Peptides
 
+**Public site is parked.** `graelpeptides.com` serves an unavailable page (no catalog or checkout). Restore the shop by setting `SITE_PARKED` to `false` in `src/lib/site-parked.ts` and reverting `production-site/` HTML from git.
+
 Research peptide storefront — launch pre-sale, Traceabl batch COAs, Stripe checkout.
 
 **Version:** v1.2.0  

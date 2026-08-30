@@ -2,13 +2,16 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { FlaskConical } from "lucide-react";
 import { GROK_PROVIDERS, authEnabled, signIn } from "@/lib/auth/client";
 import { Button } from "@/components/ui/button";
+import { ParkedPage } from "@/components/parked-page";
 import { SiteShell } from "@/components/site-shell";
+import { SITE_PARKED } from "@/lib/site-parked";
 
 export const Route = createFileRoute("/login")({
   component: LoginPage,
 });
 
 function LoginPage() {
+  if (SITE_PARKED) return <ParkedPage />;
   return (
     <SiteShell>
       <main className="mx-auto flex w-full max-w-md flex-col gap-6 px-4 py-16 sm:px-6">

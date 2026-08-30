@@ -1,4 +1,5 @@
-import { createFileRoute, Link, notFound, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, Link, notFound, redirect, useNavigate } from "@tanstack/react-router";
+import { SITE_PARKED } from "@/lib/site-parked";
 import { ArrowLeft, ExternalLink, Package, Plus } from "lucide-react";
 import { toast } from "sonner";
 import { BatchCoaPanel } from "@/components/batch-coa";
@@ -25,6 +26,7 @@ import { formatUsd } from "@/lib/utils";
 
 export const Route = createFileRoute("/_app/products/$sku")({
   loader: ({ params }) => {
+    if (SITE_PARKED) throw redirect({ to: "/" });
     const { sku } = params;
     const product =
       getProduct(sku) ?? kitPack(sku) ?? vialPack(sku) ?? getProduct(sku + "V");
