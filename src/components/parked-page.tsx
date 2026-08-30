@@ -1,7 +1,5 @@
-import type { ErrorComponentProps } from "@tanstack/react-router";
-
-/** Quiet unavailable page. Accepts router error props so it can be the default error view. */
-export function ParkedPage(_props?: Partial<ErrorComponentProps>) {
+/** Quiet unavailable page used for the parked public surface. */
+export function ParkedPage() {
   return (
     <main className="flex min-h-dvh flex-col items-center justify-center px-6 py-20">
       <p className="font-display text-4xl font-semibold tracking-tight text-[var(--color-fg)] sm:text-5xl">

@@ -7,8 +7,8 @@ import { routeTree } from "./routeTree.gen";
 export function getRouter() {
   return createRouter({
     routeTree,
-    defaultErrorComponent: SITE_PARKED ? ParkedPage : AppErrorComponent,
-    defaultNotFoundComponent: SITE_PARKED ? ParkedPage : undefined,
+    defaultErrorComponent: SITE_PARKED ? () => <ParkedPage /> : AppErrorComponent,
+    defaultNotFoundComponent: SITE_PARKED ? () => <ParkedPage /> : undefined,
     defaultPreload: SITE_PARKED ? false : "intent",
   });
 }
